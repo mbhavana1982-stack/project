@@ -13,7 +13,8 @@ interface Review {
   rating: number;
   content: string;
   review_date: string | null;
-  avatar_url?: string | null;
+  is_sample: boolean;
+  avatar_url: string | null;
 }
 
 function StarRow({ rating }: { rating: number }) {
@@ -42,7 +43,7 @@ export function ReviewsPage() {
     let active = true;
     getSupabase()
       .from('site_reviews')
-      .select('id, display_name, rating, content, review_date')
+      .select('id, display_name, rating, content, review_date, is_sample, avatar_url')
       .eq('is_approved', true)
       .order('created_at', { ascending: false })
       .limit(15)
@@ -87,6 +88,9 @@ export function ReviewsPage() {
           <div className="mt-6 flex justify-center">
             <span className="font-serif text-2xl text-gold-400">✦</span>
           </div>
+          <p className="mx-auto mt-5 w-fit rounded-full border border-gold-500/35 bg-gold-500/10 px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-gold-300">
+            Sample feedback for layout demonstration
+          </p>
 
           {hasReviews && (
             <div className="mx-auto mt-10 flex max-w-md flex-col items-center gap-3 rounded-2xl border border-gold-600/30 bg-white/5 p-8 backdrop-blur-md">
@@ -105,7 +109,7 @@ export function ReviewsPage() {
               </div>
               <p className="font-serif text-4xl font-semibold gold-text">{(average * 2).toFixed(1)} / 10</p>
               <p className="text-sm text-ivory/60">
-                Based on {reviews!.length} approved client {reviews!.length === 1 ? 'review' : 'reviews'}
+                Based on {reviews!.length} sample client {reviews!.length === 1 ? 'review' : 'reviews'}
               </p>
             </div>
           )}
@@ -132,7 +136,14 @@ export function ReviewsPage() {
                     key={`${review.id}-${index}`}
                     className="w-[320px] rounded-2xl border border-gold-600/30 bg-white/5 p-7 text-left backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-gold-400/60 hover:shadow-[0_0_32px_rgba(212,175,94,0.25)] sm:w-[380px]"
                   >
-                    <StarRow rating={review.rating} />
+                    <div className="flex items-center justify-between gap-3">
+                      <StarRow rating={review.rating} />
+                      {review.is_sample && (
+                        <span className="rounded-full border border-gold-500/30 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-gold-300/80">
+                          Sample
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-4 text-sm leading-relaxed text-ivory/75">&quot;{review.content}&quot;</p>
                     <div className="mt-5 flex items-center gap-3">
                       {review.avatar_url ? (
