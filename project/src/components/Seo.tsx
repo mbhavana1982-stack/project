@@ -1,0 +1,57 @@
+import { useEffect } from 'react';
+
+export interface SeoProps {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: string;
+}
+
+function setMeta(attr: 'name' | 'property', key: string, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function setCanonical(href: string) {
+  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+export function Seo({ title, description, path = '/', image, type = 'website' }: SeoProps) {
+  useEffect(() => {
+    const url = `${SITE_URL}${path}`;
+    const ogImage =
+      image ||
+      'https://images.pexels.com/photos/11858855/pexels-photo-11858855.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
+
+    document.title = title;
+    setMeta('name', 'description', description);
+    setCanonical(url);
+
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:url', url);
+    setMeta('property', 'og:type', type);
+    setMeta('property', 'og:image', ogImage);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', ogImage);
+  }, [title, description, path, image, type]);
+
+  return null;
+}
+
+// Avoid a circular import with the site config (which stays dependency-free).
+const SITE_URL = 'https://psychicveera.co.uk';

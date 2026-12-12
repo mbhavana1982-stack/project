@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-midnight-900 text-ivory font-sans antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(212, 175, 94, 0.35);
+  color: #f7f2e7;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #060b1c;
+}
+::-webkit-scrollbar-thumb {
+  background: #3d1c6e;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8923f;
+}
+
+@layer components {
+  .gold-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-medium tracking-wide text-midnight-900
+      bg-gradient-to-b from-gold-300 via-gold-500 to-gold-600
+      shadow-[0_0_24px_rgba(212,175,94,0.35)] transition-all duration-300
+      hover:shadow-[0_0_40px_rgba(212,175,94,0.6)] hover:-translate-y-0.5 active:translate-y-0
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-medium tracking-wide text-gold-400
+      border border-gold-600/60 bg-white/5 backdrop-blur-sm transition-all duration-300
+      hover:border-gold-400 hover:bg-gold-500/10 hover:text-gold-300
+      hover:shadow-[0_0_28px_rgba(212,175,94,0.35)] hover:-translate-y-0.5
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70;
+  }
+
+  .card-glass {
+    @apply bg-white/5 backdrop-blur-md border border-gold-600/25 rounded-2xl;
+  }
+
+  .divider-ornament {
+    @apply flex items-center justify-center gap-3 text-gold-500;
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    @apply block h-px w-16 bg-gradient-to-r from-transparent via-gold-600/70 to-transparent sm:w-24;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
